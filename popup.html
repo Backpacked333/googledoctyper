@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 7 4 4 20 4 20 7"/>
+          <line x1="9" y1="20" x2="15" y2="20"/>
+          <line x1="12" y1="4" x2="12" y2="20"/>
+        </svg>
+      </div>
+      <div class="title-group">
+        <h1>DocTyper</h1>
+        <p class="subtitle">Human-like typing for Google Docs</p>
+      </div>
+    </header>
+
+    <!-- Status Badge -->
+    <div class="status-badge ready" id="statusBadge">
+      <span class="status-dot"></span>
+      <span class="status-text" id="statusText">Ready</span>
+    </div>
+
+    <!-- Warning for non-Docs pages -->
+    <div class="warning-banner" id="warningBanner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <span>Open a Google Doc first, then click inside the document before typing.</span>
+    </div>
+
+    <!-- Text Input -->
+    <section class="input-section">
+      <label for="textInput">Text to type</label>
+      <textarea id="textInput" placeholder="Paste or type your text here..." spellcheck="false"></textarea>
+      <div class="input-meta">
+        <span class="char-count"><span id="charCount">0</span> characters</span>
+      </div>
+    </section>
+
+    <!-- Typing Preview (shown during typing) -->
+    <div class="typing-preview" id="typingPreview">
+      <span class="preview-typed" id="previewTyped"></span><span class="preview-cursor" id="previewCursor"></span><span class="preview-remaining" id="previewRemaining"></span>
+    </div>
+
+    <!-- Controls -->
+    <section class="controls-section">
+      <div class="control-row">
+        <label for="speedSlider">Typing speed</label>
+        <div class="slider-group">
+          <input type="range" id="speedSlider" min="10" max="600" value="180" step="5">
+          <span class="speed-value"><span id="speedValue">180</span> WPM</span>
+        </div>
+      </div>
+      <div class="control-row">
+        <label for="humanToggle">Human-like variation</label>
+        <label class="toggle">
+          <input type="checkbox" id="humanToggle" checked>
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Action Buttons -->
+    <section class="actions-section">
+      <button class="btn btn-primary" id="startBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span id="startBtnText">Start Typing</span>
+      </button>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="pauseBtn" disabled>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+          <svg class="icon-resume" viewBox="0 0 24 24" fill="currentColor" stroke="none" style="display:none">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span id="pauseBtnText">Pause</span>
+        </button>
+        <button class="btn btn-danger" id="stopBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+          </svg>
+          <span>Stop</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="progress-section" id="progressSection">
+      <div class="progress-header">
+        <span class="progress-label">Progress</span>
+        <span class="progress-percent" id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-detail" id="progressDetail">0 / 0 characters</div>
+    </section>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
